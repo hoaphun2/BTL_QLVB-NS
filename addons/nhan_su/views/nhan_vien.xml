@@ -27,6 +27,12 @@
                             <page string="Danh sách chứng chỉ bằng cấp">
                                 <field name="danh_sach_chung_chi_bang_cap_ids"/>
                             </page>
+                            <page string="Văn bản đến xử lý">
+                                <field name="van_ban_den_ids"/>
+                            </page>
+                            <page string="Văn bản đi gửi">
+                                <field name="van_ban_di_ids"/>
+                            </page>
                         </notebook>
                     </sheet>
                     

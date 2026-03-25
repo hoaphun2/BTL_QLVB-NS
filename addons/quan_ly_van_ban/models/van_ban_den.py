@@ -12,4 +12,5 @@ class VanBanDen(models.Model):
     ten_van_ban = fields.Char("Tên văn bản", required=True)
     so_hieu_van_ban = fields.Char("Số hiệu văn bản", required=True)
     noi_gui_den = fields.Char("Nơi gửi đến")
+    nguoi_xu_ly_id = fields.Many2one('nhan_vien', string="Người xử lý")
 

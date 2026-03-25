@@ -30,10 +30,12 @@ class NhanVien(models.Model):
         inverse_name="nhan_vien_id", 
         string = "Danh sách chứng chỉ bằng cấp")
     so_nguoi_bang_tuoi = fields.Integer("Số người bằng tuổi", 
-                                        compute="so_nguoi_bang_tuoi",
+                                        compute="_compute_so_nguoi_bang_tuoi",
                                         store=True
                                         )
     
+    van_ban_den_ids = fields.One2many('van_ban_den', 'nguoi_xu_ly_id', string="Văn bản đến xử lý")
+    van_ban_di_ids = fields.One2many('van_ban_di', 'nguoi_gui_id', string="Văn bản đi gửi")    
     @api.depends("tuoi")
     def _compute_so_nguoi_bang_tuoi(self):
         for record in self:
@@ -45,7 +47,7 @@ class NhanVien(models.Model):
                     ]
                 )
                 record.so_nguoi_bang_tuoi = len(records)
-    _sql_constrains = [
+    _sql_constraints = [
         ('ma_dinh_danh_unique', 'unique(ma_dinh_danh)', 'Mã định danh phải là duy nhất')
     ]
 
